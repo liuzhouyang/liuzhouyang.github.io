@@ -60,11 +60,3 @@ My research interests include:
 {% include_relative _includes/publications.md %}
 
 {% include_relative _includes/services.md %}
-
-
-## Visitors
-
-<div class="visitor-map" style="margin-top:0.6rem;">
-  <script id="_wauzly">var _wau = _wau || []; _wau.push(["map", "jouavy5hvw", "zly", "300", "150", "night", "cross-pink"]);</script>
-  <script async src="https://waust.at/m.js"></script>
-</div>
