@@ -197,13 +197,13 @@ body.sunrise-page.sunrise-night .pub-item{
   border-radius:4px;
   color:var(--sunrise-paper-ink);
   box-shadow:0 8px 24px -12px rgba(34,29,24,.35);
-  font-family:inherit;
+  font-family:"Crimson Pro", serif !important;
 }
 
 .sunrise-ctl label{
-  font-family:inherit;
+  font-family:"Crimson Pro", serif !important;
   font-size:11px;
-  font-weight:600;
+  font-weight:500;
   line-height:1.2;
   letter-spacing:.14em;
   text-transform:uppercase;
@@ -211,7 +211,7 @@ body.sunrise-page.sunrise-night .pub-item{
 }
 
 .sunrise-ctl output{
-  font-family:inherit;
+  font-family:"Crimson Pro", serif !important;
   font-size:28px;
   font-weight:400;
   line-height:1;
@@ -259,7 +259,7 @@ body.sunrise-page.sunrise-night .pub-item{
 
 .sunrise-ctl input,
 .sunrise-ctl button{
-  font-family:inherit;
+  font-family:"Crimson Pro", serif !important;
 }
 
 .sunrise-ctl button{
@@ -280,7 +280,7 @@ body.sunrise-page.sunrise-night .pub-item{
 .sunrise-ctl svg{width:14px;height:14px;fill:currentColor}
 
 .sunrise-hint{
-  font-family:inherit;
+  font-family:"Crimson Pro", serif !important;
   font-size:12px;
   font-weight:400;
   color:var(--sunrise-paper-2);
@@ -387,4 +387,14 @@ body.sunrise-page.sunrise-night .pub-item{
     height:44px;
     bottom:12px;
   }
+}
+
+
+.sunrise-ctl,
+.sunrise-ctl label,
+.sunrise-ctl output,
+.sunrise-ctl input,
+.sunrise-ctl button,
+.sunrise-ctl .sunrise-hint {
+  font-family: "Crimson Pro", serif !important;
 }
