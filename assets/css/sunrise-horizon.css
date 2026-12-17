@@ -398,3 +398,14 @@ body.sunrise-page.sunrise-night .pub-item{
 .sunrise-ctl .sunrise-hint {
   font-family: "Crimson Pro", serif !important;
 }
+
+
+/* Leave the sunrise visually open on desktop by shifting the academic layout left.
+   The scene itself stays fixed in its original Design Lounge position. */
+@media (min-width: 961px) {
+  body.sunrise-page .wrapper {
+    width: 960px;
+    margin-left: max(24px, calc((100vw - 1180px) / 2));
+    margin-right: auto;
+  }
+}
