@@ -78,39 +78,36 @@
   float: none !important;
   clear: both;
   box-sizing: border-box;
-  width: 60px !important;
-  height: 65px;
+  width: 66px !important;
+  height: 66px;
   max-width: 100%;
   margin: 2.1rem auto 0 !important;
   padding: 0;
   text-align: center !important;
-  overflow: hidden;
+  overflow: visible;
+}
+
+.visitor-globe-scale {
+  width: 220px;
+  height: 220px;
+  transform: scale(0.30);
+  transform-origin: top left;
 }
 
 .visitor-globe-frame {
   display: block;
-  width: 200px;
-  height: 215px;
+  width: 220px;
+  height: 220px;
   max-width: none;
   margin: 0;
   border: 0;
   background: transparent;
   overflow: hidden;
-  transform: scale(0.30);
-  transform-origin: top left;
 }
 
 @media (max-width: 640px) {
   .visitor-globe-section {
-    width: 57px !important;
-    height: 62px;
-  }
-
-  .visitor-globe-frame {
-    width: 190px;
-    height: 205px;
-    margin: 0;
-    transform: scale(0.30);
-    transform-origin: top left;
+    width: 66px !important;
+    height: 66px;
   }
 }

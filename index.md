@@ -62,12 +62,14 @@ My research interests include:
 {% include_relative _includes/services.md %}
 
 <div class="visitor-globe-section" aria-label="Visitor locations">
-  <iframe
-    class="visitor-globe-frame"
-    src="{{ "/visitor-globe.html" | relative_url }}"
-    title="Visitor globe"
-    loading="lazy"
-    scrolling="no"
-    referrerpolicy="no-referrer"
-  ></iframe>
+  <div class="visitor-globe-scale">
+    <iframe
+      class="visitor-globe-frame"
+      src="{{ "/visitor-globe.html" | relative_url }}"
+      title="Visitor globe"
+      loading="lazy"
+      scrolling="no"
+      referrerpolicy="no-referrer"
+    ></iframe>
+  </div>
 </div>
