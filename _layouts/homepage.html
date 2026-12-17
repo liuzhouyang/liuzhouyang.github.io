@@ -120,7 +120,19 @@
     {% endif %}
   </section>
 
-  <footer></footer>
+  <footer class="site-footer">
+    <div class="visitor-globe-block" aria-label="Visitor locations">
+      <div class="visitor-globe-title">Visitor locations</div>
+      <iframe
+        class="visitor-globe-frame"
+        src="{{ "/visitor-globe.html" | relative_url }}"
+        title="Visitor globe"
+        loading="lazy"
+        scrolling="no"
+        referrerpolicy="no-referrer"
+      ></iframe>
+    </div>
+  </footer>
 </div>
 
 <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>

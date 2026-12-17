@@ -71,3 +71,52 @@
     bottom: 16px;
   }
 }
+
+
+.site-footer {
+  margin-top: 1.8rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(127, 127, 127, 0.18);
+}
+
+.visitor-globe-block {
+  width: 230px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.visitor-globe-title {
+  margin-bottom: 0.45rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #777;
+}
+
+.visitor-globe-frame {
+  display: block;
+  width: 230px;
+  height: 245px;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .visitor-globe-title {
+    color: #aaa;
+  }
+}
+
+@media (max-width: 640px) {
+  .visitor-globe-block,
+  .visitor-globe-frame {
+    width: 210px;
+  }
+
+  .visitor-globe-frame {
+    height: 225px;
+  }
+}
