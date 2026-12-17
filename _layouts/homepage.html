@@ -41,9 +41,22 @@
   <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
   {% endif %}
   <link rel="stylesheet" href="{{ "/assets/css/homepage-tools.css" | relative_url }}">
+  <link rel="stylesheet" href="{{ "/assets/css/sunrise-horizon.css" | relative_url }}">
 </head>
 
-<body>
+<body class="sunrise-page">
+<div class="sunrise-horizon" id="sunrise-horizon" aria-hidden="true">
+  <div class="sunrise-band sunrise-band-1"></div>
+  <div class="sunrise-band sunrise-band-2"></div>
+  <div class="sunrise-band sunrise-band-3"></div>
+  <div class="sunrise-band sunrise-band-4"></div>
+  <div class="sunrise-band sunrise-band-5"></div>
+  <div class="sunrise-band sunrise-band-6"></div>
+  <div class="sunrise-sun"></div>
+  <div class="sunrise-horizon-line"></div>
+</div>
+<div class="sunrise-content-wash" aria-hidden="true"></div>
+
 <div class="wrapper">
   <header>
     {% if site.avatar %}
@@ -127,6 +140,7 @@
 <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
 <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+<script src="{{ "/assets/js/sunrise-horizon.js" | relative_url }}"></script>
 <script src="{{ "/assets/js/homepage-tools.js" | relative_url }}"></script>
 
 {% include goatcounter.html %}
