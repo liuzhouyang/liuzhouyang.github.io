@@ -78,25 +78,17 @@
   float: none !important;
   clear: both;
   box-sizing: border-box;
-  width: 260px !important;
+  width: 220px !important;
   max-width: 100%;
-  margin: 2.1rem auto 0 !important;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(127, 127, 127, 0.18);
+  margin: 2.4rem auto 0 !important;
+  padding: 0;
   text-align: center !important;
-}
-
-.visitor-globe-title {
-  margin-bottom: 0.45rem;
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: #777;
 }
 
 .visitor-globe-frame {
   display: block;
-  width: 230px;
-  height: 245px;
+  width: 200px;
+  height: 215px;
   max-width: 100%;
   margin: 0 auto;
   border: 0;
@@ -104,18 +96,9 @@
   overflow: hidden;
 }
 
-@media (prefers-color-scheme: dark) {
-  .visitor-globe-title {
-    color: #aaa;
-  }
-}
-
 @media (max-width: 640px) {
   .visitor-globe-frame {
-    width: 210px;
-  }
-
-  .visitor-globe-frame {
-    height: 225px;
+    width: 190px;
+    height: 205px;
   }
 }
