@@ -139,11 +139,11 @@
 <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
 <div class="sunrise-ctl" role="group" aria-label="Time of day">
-  <label for="sunrise-time">Sunrise</label>
-  <output id="sunrise-clock" for="sunrise-time">06:12</output>
-  <input id="sunrise-time" type="range" min="330" max="480" step="1" value="372" aria-valuetext="06:12">
-  <span class="sunrise-hint">Scroll to move the morning</span>
-  <button type="button" id="sunrise-play" aria-pressed="false" aria-label="Pause the morning">
+  <label for="sunrise-time">Local time</label>
+  <output id="sunrise-clock" for="sunrise-time">--:--</output>
+  <input id="sunrise-time" type="range" min="0" max="1439" step="1" value="720" aria-valuetext="12:00">
+  <span class="sunrise-hint">Drag to change time</span>
+  <button type="button" id="sunrise-play" aria-pressed="true" aria-label="Play time animation">
     <svg viewBox="0 0 24 24" id="sunrise-ico" aria-hidden="true"></svg>
   </button>
 </div>

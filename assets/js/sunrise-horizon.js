@@ -1,16 +1,25 @@
 /* Design Lounge Nº 432 · "Sunrise horizon background"
-   Original behaviour preserved: one clock drives bands, sun, glint, slider,
-   autoplay and scroll scrubbing. */
+   Adapted for a full-day local-time control.
+   The original band construction, colour mixing and glint treatment are retained. */
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $=function(id){return document.getElementById(id);};
 
   var K=[
-    [330,'#4f5c76','#b9b3b9','#efb08c','#e2552a','#3e4860'],
-    [352,'#7487a3','#dcc0b6','#f6a876','#ec5f27','#56637c'],
-    [370,'#9db0c6','#edcdb9','#f9b071','#f26b2a','#6e8098'],
-    [410,'#bccddc','#f3dfcb','#fbd496','#f8a04a','#89a0b3'],
-    [480,'#d3e0ea','#f0f0ea','#f7e8c8','#fde3a0','#a7bccb']
+    [0,   '#10172a','#242a43','#443b52','#d8c784','#19263a'],
+    [270, '#27334a','#62627a','#a4777d','#d95832','#35445d'],
+    [330, '#4f5c76','#b9b3b9','#efb08c','#e2552a','#3e4860'],
+    [352, '#7487a3','#dcc0b6','#f6a876','#ec5f27','#56637c'],
+    [370, '#9db0c6','#edcdb9','#f9b071','#f26b2a','#6e8098'],
+    [410, '#bccddc','#f3dfcb','#fbd496','#f8a04a','#89a0b3'],
+    [480, '#d3e0ea','#f0f0ea','#f7e8c8','#fde3a0','#a7bccb'],
+    [720, '#91c5df','#d8e9ef','#f4dfb5','#ffd26e','#6f9fb5'],
+    [990, '#8ea9be','#dac5b3','#efbd83','#f5a052','#6f8798'],
+    [1080,'#68758f','#b68e91','#ef956d','#ee7437','#536a80'],
+    [1140,'#4b536f','#8c6b7b','#db7967','#df5831','#3d536a'],
+    [1230,'#273047','#554d66','#8a5967','#cd4930','#293e56'],
+    [1320,'#151e32','#2e334c','#51445a','#d3b874','#1d2d43'],
+    [1440,'#10172a','#242a43','#443b52','#d8c784','#19263a']
   ];
 
   var SKY=[18,15,13,11,10,9,8,8,8];
@@ -60,13 +69,15 @@
     glint.appendChild(b);
   });
 
-  var minutes=372;
-  var playing=!reduce;
+  var now=new Date();
+  var minutes=now.getHours()*60+now.getMinutes();
+  var playing=false;
   var raf=0;
   var last=0;
-  var lastY=window.scrollY;
 
   function stops(m){
+    if(m<0) m=0;
+    if(m>1439) m=1439;
     var i=0;
     while(i<K.length-2 && m>K[i+1][0]) i++;
     var a=K[i], b=K[i+1];
@@ -74,6 +85,13 @@
     return [1,2,3,4,5].map(function(j){
       return mix(hex(a[j]),hex(b[j]),f);
     });
+  }
+
+  function sunAltitude(m){
+    var sunrise=370;
+    var sunset=1110;
+    if(m<=sunrise || m>=sunset) return -0.18;
+    return Math.sin((m-sunrise)/(sunset-sunrise)*Math.PI);
   }
 
   function render(){
@@ -93,50 +111,45 @@
     });
 
     var H=sky.clientHeight;
-    var alt=(minutes-370)/100;
+    var alt=sunAltitude(minutes);
     sun.style.background=css(sunC);
-    sun.style.transform='translate3d(0,'+(H-alt*H*.62).toFixed(1)+'px,0)';
+    sun.style.transform='translate3d(0,'+(H-alt*H*.72).toFixed(1)+'px,0)';
 
-    var g=Math.max(0,Math.min(1,(alt+.25)*1.6));
+    var g=Math.max(0,Math.min(1,(alt+.08)*1.35));
     glint.style.opacity=g.toFixed(2);
     glint.style.setProperty('--sun',css(mix(sunC,[255,247,230],.25)));
 
-    var t=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(Math.floor(minutes%60)).padStart(2,'0');
+    var whole=Math.round(minutes)%1440;
+    var t=String(Math.floor(whole/60)).padStart(2,'0')+':'+String(whole%60).padStart(2,'0');
     clock.textContent=t;
-    input.value=Math.round(minutes);
+    input.value=whole;
     input.setAttribute('aria-valuetext',t);
   }
 
-  function frame(now){
+  function frame(nowTs){
     raf=requestAnimationFrame(frame);
-    var dt=now-last;
+    var dt=nowTs-last;
     if(dt<1000/30-1) return;
-    last=now;
-    minutes+=Math.min(dt,100)/1000*3.2;
-    if(minutes>=480){
-      minutes=480;
-      playing=false;
-      sync();
-      stop();
-    }
+    last=nowTs;
+    minutes=(minutes+Math.min(dt,100)/1000*3.2)%1440;
     render();
   }
 
   function start(){
-    if(!raf && playing && !document.hidden){
+    if(!raf && playing && !document.hidden && !reduce){
       last=performance.now();
       raf=requestAnimationFrame(frame);
     }
   }
 
   function stop(){
-    cancelAnimationFrame(raf);
+    if(raf) cancelAnimationFrame(raf);
     raf=0;
   }
 
   function sync(){
     btn.setAttribute('aria-pressed',String(!playing));
-    btn.setAttribute('aria-label',playing?'Pause the morning':'Play the morning');
+    btn.setAttribute('aria-label',playing?'Pause time animation':'Play time animation');
     ico.innerHTML=playing
       ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'
       : '<path d="M7 5l12 7-12 7z"/>';
@@ -145,29 +158,29 @@
 
   btn.addEventListener('click',function(){
     playing=!playing;
-    if(playing && minutes>=479) minutes=340;
     sync();
     playing?start():stop();
   });
 
   input.addEventListener('input',function(){
     minutes=+input.value;
+    if(playing){
+      playing=false;
+      stop();
+      sync();
+    }
     render();
   });
 
-  window.addEventListener('scroll',function(){
-    var d=window.scrollY-lastY;
-    lastY=window.scrollY;
-    minutes=Math.max(330,Math.min(480,minutes+d/window.innerHeight*90));
-    if(!raf) render();
-  },{passive:true});
-
   window.addEventListener('resize',render);
   document.addEventListener('visibilitychange',function(){
-    document.hidden?stop():start();
+    if(document.hidden){
+      stop();
+    }else if(playing){
+      start();
+    }
   });
 
   sync();
   render();
-  start();
 })();
