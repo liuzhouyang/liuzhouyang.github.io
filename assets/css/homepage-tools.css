@@ -73,16 +73,11 @@
 }
 
 
-.site-footer {
-  margin-top: 1.8rem;
+.visitor-globe-section {
+  width: 100%;
+  margin: 2.1rem auto 0;
   padding-top: 1.25rem;
   border-top: 1px solid rgba(127, 127, 127, 0.18);
-}
-
-.visitor-globe-block {
-  width: 230px;
-  max-width: 100%;
-  margin: 0 auto;
   text-align: center;
 }
 
@@ -111,7 +106,6 @@
 }
 
 @media (max-width: 640px) {
-  .visitor-globe-block,
   .visitor-globe-frame {
     width: 210px;
   }
