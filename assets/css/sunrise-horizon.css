@@ -325,3 +325,66 @@ body.sunrise-page.sunrise-night .pub-item{
 @media (prefers-reduced-motion:reduce){
   .sunrise-glint b{animation:none!important}
 }
+
+
+/* Collapsible local-time control. */
+.sunrise-toggle{
+  width:28px !important;
+  height:28px !important;
+  border:0 !important;
+  opacity:.58;
+}
+.sunrise-toggle:hover{opacity:1}
+.sunrise-toggle svg{
+  width:13px;
+  height:13px;
+  fill:none;
+}
+
+.sunrise-ctl{
+  transition:
+    padding 180ms var(--sunrise-ease),
+    gap 180ms var(--sunrise-ease),
+    width 180ms var(--sunrise-ease),
+    border-radius 180ms var(--sunrise-ease);
+}
+
+.sunrise-ctl.sunrise-collapsed{
+  width:44px;
+  height:44px;
+  padding:0;
+  gap:0;
+  border-radius:50%;
+  justify-content:center;
+}
+
+.sunrise-ctl.sunrise-collapsed > label,
+.sunrise-ctl.sunrise-collapsed > output,
+.sunrise-ctl.sunrise-collapsed > input,
+.sunrise-ctl.sunrise-collapsed > .sunrise-hint,
+.sunrise-ctl.sunrise-collapsed > .sunrise-toggle{
+  display:none;
+}
+
+.sunrise-ctl.sunrise-collapsed > #sunrise-play{
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.sunrise-ctl.sunrise-collapsed > #sunrise-play:hover{
+  border:0;
+  background:rgba(34,29,24,.05);
+}
+
+@media (max-width:760px){
+  .sunrise-ctl.sunrise-collapsed{
+    left:auto;
+    right:12px;
+    width:44px;
+    height:44px;
+    bottom:12px;
+  }
+}

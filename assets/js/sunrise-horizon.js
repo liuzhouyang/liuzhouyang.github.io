@@ -54,8 +54,10 @@
   var clock=$('sunrise-clock');
   var btn=$('sunrise-play');
   var ico=$('sunrise-ico');
+  var toggle=$('sunrise-toggle');
+  var control=document.querySelector('.sunrise-ctl');
 
-  if(!sky||!sea||!sun||!glint||!scene||!input||!clock||!btn||!ico) return;
+  if(!sky||!sea||!sun||!glint||!scene||!input||!clock||!btn||!ico||!toggle||!control) return;
 
   var skyEls=SKY.map(function(h){
     var i=document.createElement('i');
@@ -162,14 +164,33 @@
 
   function sync(){
     btn.setAttribute('aria-pressed',String(!playing));
-    btn.setAttribute('aria-label',playing?'Pause time animation':'Play time animation');
+    if(control && control.classList.contains('sunrise-collapsed')){
+      btn.setAttribute('aria-label','Expand time control');
+    }else{
+      btn.setAttribute('aria-label',playing?'Pause time animation':'Play time animation');
+    }
     ico.innerHTML=playing
       ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'
       : '<path d="M7 5l12 7-12 7z"/>';
     scene.classList.toggle('sunrise-paused',!playing);
   }
 
+  function setCollapsed(collapsed){
+    control.classList.toggle('sunrise-collapsed',collapsed);
+    toggle.setAttribute('aria-expanded',String(!collapsed));
+    toggle.setAttribute('aria-label',collapsed?'Expand time control':'Collapse time control');
+    btn.setAttribute('aria-label',collapsed?'Expand time control':(playing?'Pause time animation':'Play time animation'));
+  }
+
+  toggle.addEventListener('click',function(){
+    setCollapsed(true);
+  });
+
   btn.addEventListener('click',function(){
+    if(control.classList.contains('sunrise-collapsed')){
+      setCollapsed(false);
+      return;
+    }
     playing=!playing;
     sync();
     playing?start():stop();
@@ -194,6 +215,7 @@
     }
   });
 
+  setCollapsed(false);
   sync();
   render();
 })();
