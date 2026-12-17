@@ -10,7 +10,7 @@ from pathlib import Path
 
 import fitz
 import yaml
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "_data" / "publications_config.json"
@@ -66,6 +66,22 @@ def render_crop(pdf: bytes, page_index: int, crop: list[float], output: Path) ->
 
     if img.width < 250 or img.height < 80:
         raise RuntimeError(f"suspicious teaser size: {img.size}")
+
+    # Tighten the manually selected figure crop by removing only near-white
+    # outer margins. This preserves the figure itself while avoiding the
+    # large paper-like whitespace that makes homepage previews look tiny.
+    gray = img.convert("L")
+    ink = gray.point(lambda p: 255 if p < 247 else 0)
+    bbox = ink.getbbox()
+    if bbox:
+        left, top, right, bottom = bbox
+        pad = max(8, round(min(img.size) * 0.018))
+        left = max(0, left - pad)
+        top = max(0, top - pad)
+        right = min(img.width, right + pad)
+        bottom = min(img.height, bottom + pad)
+        img = img.crop((left, top, right, bottom))
+        img = ImageOps.expand(img, border=max(4, pad // 2), fill="white")
 
     if img.width > 1600:
         new_h = round(img.height * 1600 / img.width)
