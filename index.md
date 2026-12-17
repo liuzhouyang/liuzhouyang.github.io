@@ -60,3 +60,15 @@ My research interests include:
 {% include_relative _includes/publications.md %}
 
 {% include_relative _includes/services.md %}
+
+<div class="visitor-globe-section" aria-label="Visitor locations">
+  <div class="visitor-globe-title">Visitor locations</div>
+  <iframe
+    class="visitor-globe-frame"
+    src="{{ "/visitor-globe.html" | relative_url }}"
+    title="Visitor globe"
+    loading="lazy"
+    scrolling="no"
+    referrerpolicy="no-referrer"
+  ></iframe>
+</div>
