@@ -113,6 +113,7 @@ body.sunrise-page .wrapper{
 body.sunrise-page,
 body.sunrise-page autocolor{
   color:var(--sunrise-ink) !important;
+  transition:color 500ms var(--sunrise-ease);
 }
 
 body.sunrise-page h1,
@@ -123,15 +124,62 @@ body.sunrise-page h5,
 body.sunrise-page h6,
 body.sunrise-page strong{
   color:var(--sunrise-ink) !important;
+  transition:color 500ms var(--sunrise-ease);
 }
 
 body.sunrise-page .section-nav,
 body.sunrise-page .section-nav a{
   color:rgba(34,29,24,.72) !important;
+  transition:color 500ms var(--sunrise-ease);
 }
 
 body.sunrise-page .social-icons a{
   color:var(--sunrise-ink) !important;
+  transition:color 500ms var(--sunrise-ease);
+}
+
+/* When the current scene becomes dark, move the whole academic page to light ink. */
+body.sunrise-page.sunrise-night,
+body.sunrise-page.sunrise-night autocolor,
+body.sunrise-page.sunrise-night email,
+body.sunrise-page.sunrise-night position{
+  color:#f7f1e6 !important;
+}
+
+body.sunrise-page.sunrise-night h1,
+body.sunrise-page.sunrise-night h2,
+body.sunrise-page.sunrise-night h3,
+body.sunrise-page.sunrise-night h4,
+body.sunrise-page.sunrise-night h5,
+body.sunrise-page.sunrise-night h6,
+body.sunrise-page.sunrise-night strong{
+  color:#fff8ec !important;
+}
+
+body.sunrise-page.sunrise-night .section-nav,
+body.sunrise-page.sunrise-night .section-nav a,
+body.sunrise-page.sunrise-night .section-nav .sep{
+  color:rgba(247,241,230,.78) !important;
+}
+
+body.sunrise-page.sunrise-night a{
+  color:#8fd3ff !important;
+}
+
+body.sunrise-page.sunrise-night a:hover{
+  color:#c8ebff !important;
+}
+
+body.sunrise-page.sunrise-night .social-icons a{
+  color:#f7f1e6 !important;
+}
+
+body.sunrise-page.sunrise-night .inline-copy{
+  color:#f7f1e6 !important;
+}
+
+body.sunrise-page.sunrise-night .pub-item{
+  border-color:rgba(247,241,230,.22) !important;
 }
 
 /* Original Design Lounge control panel. */

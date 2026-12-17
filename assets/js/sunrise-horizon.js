@@ -37,6 +37,14 @@
     return 'rgb('+c.map(function(v){return Math.round(v);}).join(',')+')';
   };
 
+  var luminance=function(c){
+    var rgb=c.map(function(v){
+      v=v/255;
+      return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4);
+    });
+    return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];
+  };
+
   var sky=$('sunrise-sky');
   var sea=$('sunrise-sea');
   var sun=$('sunrise-sun');
@@ -97,6 +105,11 @@
   function render(){
     var s=stops(minutes);
     var top=s[0],mid=s[1],low=s[2],sunC=s[3],water=s[4];
+
+    /* A single time value now controls both the scene and page contrast.
+       Using the darkest relevant sky tone avoids black text over night bands. */
+    var sceneLum=Math.min(luminance(top),luminance(mid),luminance(low));
+    document.body.classList.toggle('sunrise-night',sceneLum<0.24);
 
     skyEls.forEach(function(el,i){
       var p=Math.sqrt(i/(skyEls.length-1));
