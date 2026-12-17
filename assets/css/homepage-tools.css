@@ -90,8 +90,3 @@
   text-decoration: none;
   border-bottom: 1px solid rgba(34, 29, 24, 0.22);
 }
-
-body.sunrise-page.sunrise-night .visitor-stats-link a {
-  color: rgba(247, 241, 230, 0.82) !important;
-  border-bottom-color: rgba(247, 241, 230, 0.24);
-}
