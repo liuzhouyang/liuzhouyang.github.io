@@ -61,12 +61,12 @@ My research interests include:
 
 {% include_relative _includes/services.md %}
 
-<div class="visitor-globe-section" aria-label="Visitor locations">
-  <div class="visitor-globe-scale">
+<div class="visitor-map-section" aria-label="Visitor locations">
+  <div class="visitor-map-wrap">
     <iframe
-      class="visitor-globe-frame"
-      src="{{ "/visitor-globe.html" | relative_url }}"
-      title="Visitor globe"
+      class="visitor-map-frame"
+      src="{{ "/visitor-map.html" | relative_url }}"
+      title="Visitor map"
       loading="lazy"
       scrolling="no"
       referrerpolicy="no-referrer"

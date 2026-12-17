@@ -10,8 +10,6 @@
   --sunrise-rule:#ddd2c1;
   --sunrise-ink:#221d18;
   --sunrise-accent:#c4471f;
-  --sunrise-serif:"Newsreader",Georgia,serif;
-  --sunrise-sans:"Schibsted Grotesk",system-ui,sans-serif;
   --sunrise-horizon:62%;
   --sunrise-ease:cubic-bezier(.2,.7,.2,1);
   --sunrise-t:180ms;
@@ -151,18 +149,24 @@ body.sunrise-page .social-icons a{
   border-radius:4px;
   color:var(--sunrise-paper-ink);
   box-shadow:0 8px 24px -12px rgba(34,29,24,.35);
-  font-family:var(--sunrise-sans);
+  font-family:inherit;
 }
 
 .sunrise-ctl label{
-  font:600 11px var(--sunrise-sans);
+  font-family:inherit;
+  font-size:11px;
+  font-weight:600;
+  line-height:1.2;
   letter-spacing:.14em;
   text-transform:uppercase;
   color:var(--sunrise-paper-2);
 }
 
 .sunrise-ctl output{
-  font:400 28px/1 var(--sunrise-serif);
+  font-family:inherit;
+  font-size:28px;
+  font-weight:400;
+  line-height:1;
   font-variant-numeric:tabular-nums;
   min-width:68px;
 }
@@ -205,6 +209,11 @@ body.sunrise-page .social-icons a{
   border:3px solid #fbf7f0;
 }
 
+.sunrise-ctl input,
+.sunrise-ctl button{
+  font-family:inherit;
+}
+
 .sunrise-ctl button{
   width:40px;
   height:40px;
@@ -223,7 +232,9 @@ body.sunrise-page .social-icons a{
 .sunrise-ctl svg{width:14px;height:14px;fill:currentColor}
 
 .sunrise-hint{
-  font:400 12px var(--sunrise-sans);
+  font-family:inherit;
+  font-size:12px;
+  font-weight:400;
   color:var(--sunrise-paper-2);
   max-width:96px;
   line-height:1.3;
