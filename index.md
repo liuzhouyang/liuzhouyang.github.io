@@ -61,15 +61,11 @@ My research interests include:
 
 {% include_relative _includes/services.md %}
 
-<div class="visitor-map-section" aria-label="Visitor locations">
-  <div class="visitor-map-wrap">
-    <iframe
-      class="visitor-map-frame"
-      src="{{ "/visitor-map.html" | relative_url }}"
-      title="Visitor map"
-      loading="lazy"
-      scrolling="no"
-      referrerpolicy="no-referrer"
-    ></iframe>
-  </div>
+<div class="visitor-stats-link">
+  <a href="https://extremetracking.com/free?login=zliu"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="View public visitor statistics">
+    Visitor Stats ↗
+  </a>
 </div>
